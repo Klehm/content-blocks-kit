@@ -63,10 +63,12 @@ return static function (ContainerConfigurator $container): void {
     $services->set(SvgIconRenderer::class);
     $services->set(SvgIconNormalizer::class);
 
-    // The views' guards for the data render.
+    // The views' guards for the data render; the seam is core 1.6.
     // See docs/guide/headless.md#the-kit-blocks
-    $services->set(ContentBlocks\Kit\Headless\KitJsonNormalizer::class)
-        ->arg('$richTextSanitizer', service('content_blocks_kit.rich_text_sanitizer'));
+    if (interface_exists(ContentBlocks\Headless\BlockJsonNormalizerInterface::class)) {
+        $services->set(ContentBlocks\Kit\Headless\KitJsonNormalizer::class)
+            ->arg('$richTextSanitizer', service('content_blocks_kit.rich_text_sanitizer'));
+    }
 
     // File storage and the upload endpoint live in the core package now;
     // configure them through `content_blocks.upload`.

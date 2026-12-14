@@ -9,8 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.7.2] - 2026-12-14
 
-Requires `klehm/content-blocks` ^1.7.2, for `ResponsiveType`. No migration:
-buttons stored before render the same markup.
+No migration. Buttons stored before render the same markup.
 
 ### Added
 
@@ -22,7 +21,7 @@ buttons stored before render the same markup.
   `--block-t`, `--block-m`. The group adds `--stack-d` / `--stack-t` and
   keeps `--stack` for mobile. Data keys are unchanged: a plain
   `fullWidth: true` holds for every viewport, a plain `stackOnMobile: true`
-  for mobile only.
+  for mobile only. On a core without `ResponsiveType` both stay checkboxes.
 
 ## [1.7.1] - 2026-12-11
 
